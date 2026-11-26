@@ -65,7 +65,7 @@ export default function MaterialsPage() {
             className="px-4 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs rounded-xl shadow-lg shadow-amber-500/20 flex items-center gap-2 transition-all"
           >
             <FileQuestion className="w-4 h-4" />
-            Upload Previous Exam
+            Upload Practice Exam
           </Link>
 
           <Link
@@ -172,7 +172,7 @@ export default function MaterialsPage() {
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <span
                       className={`px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider ${
-                        item.material_type === "Previous Exam"
+                        item.material_type === "Practice Exam"
                           ? "bg-amber-500/10 text-amber-300 border border-amber-500/30"
                           : "bg-sky-500/10 text-sky-400 border border-sky-500/20"
                       }`}

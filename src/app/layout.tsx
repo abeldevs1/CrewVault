@@ -8,9 +8,9 @@ import MobileNav from "@/components/layout/MobileNav";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "CrewVault | Cabin Crew Learning & Adaptive Examination Platform",
+  title: "ET Aviation University Learning Hub | Professional Aviation Training & Examination Platform",
   description:
-    "Community-driven aviation learning platform for cabin crew — study material sharing, question banks, and adaptive practice exams.",
+    "ET Aviation University Learning Hub — secure, professional platform for aviation training materials, courses, examinations, and collaborative learning.",
 };
 
 export const viewport: Viewport = {
@@ -41,7 +41,7 @@ export default async function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="antialiased min-h-screen flex flex-col bg-[#050a12] text-slate-100 selection:bg-blue-500/30 selection:text-white">
+      <body className="antialiased min-h-screen flex flex-col bg-[#060b0f] text-green-50 selection:bg-green-500/30 selection:text-white">
         <Navbar user={user} />
         <div className="flex flex-1 w-full">
           <Sidebar user={user} />

@@ -311,9 +311,9 @@ export async function POST(request: Request) {
       await db.batch(qStatements);
     }
 
-    // 6. Automatic AI question extraction for "Previous Exam" or "Question Bank" materials
+    // 6. Automatic AI question extraction for "Practice Exam" or "Question Bank" materials
     if (
-      (material_type === "Previous Exam" || material_type === "Question Bank") &&
+      (material_type === "Practice Exam" || material_type === "Question Bank") &&
       parsed.extracted_text &&
       parsed.extracted_text.trim().length > 50
     ) {

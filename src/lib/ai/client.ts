@@ -85,16 +85,23 @@ Return strictly JSON with keys:
    * Generates AI summary & key revision notes for Study Pack
    */
   async summarizeMaterial(text: string) {
-    const prompt = `You are an expert aviation instructor for airline cabin crew. Summarize the following aviation training or examination document thoroughly and extract key revision bullet points.
+    const prompt = `You are a senior airline cabin crew ground instructor and certified examiner with 15+ years of experience. Your task is to create an extremely thorough, accurate study summary of the following aviation training or examination document.
 
-Document Content:
-${text.substring(0, 7000)}
+CRITICAL GROUNDING RULES:
+1. You MUST ONLY use information, facts, numbers, procedures, and specifications that are EXPLICITLY stated in the document text below.
+2. NEVER invent, fabricate, or hallucinate any facts, procedures, numbers, specifications, or regulatory references that are not in the document.
+3. If the document mentions specific equipment models, part numbers, quantities, pressures, temperatures, or time limits, you MUST quote them exactly.
+4. If you are unsure about a detail, do NOT include it rather than guessing.
+5. Cite specific sections, page references, or procedure names from the document when available.
+
+Document Content (analyze every detail carefully):
+${text.substring(0, 15000)}
 
 Return strictly JSON:
 {
-  "title": string,
-  "summary": string (3 to 5 comprehensive paragraphs highlighting critical safety rules, service procedures, emergency actions, and equipment specs),
-  "key_points": string[] (6 to 10 actionable, high-yield revision bullet points that crew must memorize),
+  "title": string (use the actual document title if visible, otherwise create a precise descriptive title),
+  "summary": string (4 to 6 comprehensive paragraphs that: (a) identify the exact topic and scope, (b) explain every key procedure step-by-step as written in the document, (c) highlight specific equipment names/models/quantities mentioned, (d) note any regulatory references or SOP numbers, (e) identify any critical warnings or limitations stated),
+  "key_points": string[] (8 to 12 high-yield revision bullet points that are DIRECTLY DERIVED from the document text — each point must reference a specific fact, number, procedure step, or equipment specification from the document),
   "suggested_subject": string,
   "suggested_aircraft": string,
   "difficulty_level": "Beginner" | "Intermediate" | "Advanced" | "All Levels"
@@ -275,18 +282,21 @@ Return strictly JSON with key "questions" containing an array of objects:
       .replace(/\n{3,}/g, "\n\n")
       .trim();
 
-    const prompt = `You are a senior airline cabin crew examiner and ground instructor. Generate exactly ${count} multiple-choice examination questions based STRICTLY on the operational aviation and cabin crew subject matter in the study material provided below.
+    const prompt = `You are a senior airline cabin crew examiner and ground instructor with 15+ years of experience writing certification exams. Generate exactly ${count} multiple-choice examination questions.
 Difficulty level: ${difficulty}.
 
-CRITICAL EXAMINATION RULES:
-1. Every question must have exactly 4 plausible options (A, B, C, D).
-2. The questions MUST test real operational cabin crew subject matter: safety protocols, passenger service procedures, in-flight entertainment (IFE) operation, emergency equipment, aviation regulations, or first aid.
-3. ABSOLUTELY FORBIDDEN: You must NEVER generate questions about file names, document file extensions (.pdf, .pptx), file numbering conventions (e.g. '0 CCV-SV101', 'Section 14'), multi-page bundles, document layout, or upload metadata. Any question referencing file names or numbering conventions is completely invalid.
-4. The correct answer must be procedurally accurate based on the text.
-5. Include an informative explanation citing the relevant cabin safety or service rule.
+STRICT GROUNDING & QUALITY RULES:
+1. Every question MUST be derived DIRECTLY from specific facts, procedures, numbers, or specifications stated in the study material below.
+2. NEVER invent or fabricate any facts, numbers, procedures, or specifications that are not explicitly in the text.
+3. Every question must have exactly 4 plausible options (A, B, C, D). Wrong options (distractors) must be realistic but clearly incorrect based on the document.
+4. The correct answer must match the EXACT information from the document (specific numbers, names, steps, equipment).
+5. ABSOLUTELY FORBIDDEN: Never generate questions about file names, document extensions (.pdf, .pptx), file numbering, bundles, document layout, or upload metadata.
+6. Each explanation MUST quote or reference the specific section/paragraph from the document that contains the answer.
+7. Questions should test: specific numbers/quantities mentioned, exact procedure steps and their order, equipment names/models/locations, safety time limits or pressure values, regulatory requirements cited.
+8. Vary question types: recall of specific facts, procedure sequencing, equipment identification, scenario-based application, and "which of the following is NOT" elimination questions.
 
-Study Material:
-${(cleanedText || text).substring(0, 10000)}
+Study Material (read every detail carefully — your questions must come from THIS text):
+${(cleanedText || text).substring(0, 15000)}
 
 Return strictly JSON with key "questions" containing an array of objects:
 {
@@ -295,10 +305,10 @@ Return strictly JSON with key "questions" containing an array of objects:
       "question_text": string,
       "options": ["A. ...", "B. ...", "C. ...", "D. ..."],
       "correct_answer": string,
-      "explanation": string,
+      "explanation": string (must cite the specific part of the document),
       "difficulty": "${difficulty}",
       "topic": string,
-      "source_section": string
+      "source_section": string (the heading or paragraph from the document)
     }
   ]
 }`;

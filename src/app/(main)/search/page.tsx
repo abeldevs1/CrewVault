@@ -258,7 +258,7 @@ function SearchPageContent() {
                       <div className="flex flex-wrap items-center gap-2">
                         <span
                           className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                            item.material_type === "Previous Exam"
+                            item.material_type === "Practice Exam"
                               ? "bg-amber-500/10 text-amber-300 border border-amber-500/30"
                               : "bg-blue-500/10 text-blue-400 border border-blue-500/20"
                           }`}

@@ -8,7 +8,7 @@ import { isValidEmail } from "@/lib/validation/email";
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { email, password, full_name, role, airline, aircraft_studied, subjects_studied } = body;
+    const { email, password, full_name, role, airline, aircraft_studied, subjects_studied, employee_id, trainee_id, department } = body;
 
     if (!email || !password || !full_name) {
       return NextResponse.json({ error: "Missing required fields (email, password, full_name)" }, { status: 400 });
@@ -49,8 +49,8 @@ export async function POST(request: Request) {
 
     await db
       .prepare(
-        `INSERT INTO users (id, email, password_hash, full_name, role, airline, aircraft_studied, subjects_studied) 
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+        `INSERT INTO users (id, email, password_hash, full_name, role, airline, aircraft_studied, subjects_studied, employee_id, trainee_id, department)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
       )
       .bind(
         userId,
@@ -60,7 +60,10 @@ export async function POST(request: Request) {
         assignedRole,
         airline || "Global Aviation",
         aircraftJson,
-        subjectsJson
+        subjectsJson,
+        employee_id || null,
+        trainee_id || null,
+        department || null
       )
       .run();
 
@@ -80,6 +83,9 @@ export async function POST(request: Request) {
       airline: airline || "Global Aviation",
       aircraft_studied: JSON.parse(aircraftJson),
       subjects_studied: JSON.parse(subjectsJson),
+      employee_id: employee_id || null,
+      trainee_id: trainee_id || null,
+      department: department || null,
       is_suspended: false,
     };
 

@@ -116,7 +116,7 @@ export default function ExamUploadPage() {
       formData.append("file", uploadFiles[0]);
       formData.append("title", title);
       formData.append("description", description || `Previous exam paper covering ${subject} for ${aircraft}`);
-      formData.append("material_type", "Previous Exam");
+      formData.append("material_type", "Practice Exam");
       formData.append("subject", subject);
       formData.append("aircraft", aircraft);
       formData.append("airline", airline);
@@ -165,7 +165,7 @@ export default function ExamUploadPage() {
         }
       }
 
-      setSuccessMsg("Previous Exam uploaded successfully! Question extraction and paper view are ready.");
+      setSuccessMsg("Practice Exam uploaded successfully! Question extraction and paper view are ready.");
       setTimeout(() => {
         router.push(`/exams`);
       }, 1500);
@@ -182,9 +182,9 @@ export default function ExamUploadPage() {
       <div className="glass-panel p-6 md:p-8 rounded-3xl border border-slate-800 space-y-2">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold">
           <FileQuestion className="w-3.5 h-3.5" />
-          Dedicated Previous Exam Paper Hub
+          Dedicated Practice Exam Paper Hub
         </div>
-        <h1 className="text-2xl md:text-3xl font-extrabold text-white">Upload Previous Exam Paper</h1>
+        <h1 className="text-2xl md:text-3xl font-extrabold text-white">Upload Practice Exam Paper</h1>
         <p className="text-xs md:text-sm text-slate-400">
           Upload past exam sheets, recurrent tests, or question papers. CrewVault extracts the questions, preserves the original paper, and enables practice tests.
         </p>

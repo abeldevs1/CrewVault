@@ -19,10 +19,12 @@ import {
 } from "lucide-react";
 
 export default function UserDashboardPage() {
-  const [activeTab, setActiveTab] = useState<"uploads" | "bookmarks" | "exams">("uploads");
+  const [activeTab, setActiveTab] = useState<"uploads" | "bookmarks" | "exams" | "tasks">("uploads");
   const [myUploads, setMyUploads] = useState<any[]>([]);
   const [bookmarks, setBookmarks] = useState<any[]>([]);
   const [examSessions, setExamSessions] = useState<any[]>([]);
+  const [tasks, setTasks] = useState<any[]>([]);
+  const [recallProgress, setRecallProgress] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -30,11 +32,15 @@ export default function UserDashboardPage() {
       fetch("/api/materials?mine=true").then((r) => r.json()).catch(() => ({ materials: [] })),
       fetch("/api/bookmarks").then((r) => r.json()).catch(() => ({ library: [] })),
       fetch("/api/exams/history").then((r) => r.json()).catch(() => ({ sessions: [] })),
+      fetch("/api/tasks").then((r) => r.json()).catch(() => ({ tasks: [] })),
+      fetch("/api/recall/progress").then((r) => r.json()).catch(() => ({ progress: [] })),
     ])
-      .then(([uploadsData, bmData, examData]) => {
+      .then(([uploadsData, bmData, examData, tasksData, recallData]) => {
         if (uploadsData.materials) setMyUploads(uploadsData.materials);
         if (bmData.library) setBookmarks(bmData.library);
         if (examData.sessions) setExamSessions(examData.sessions);
+        if (tasksData.tasks) setTasks(tasksData.tasks);
+        if (recallData.progress) setRecallProgress(recallData.progress);
       })
       .catch(console.error)
       .finally(() => setLoading(false));
@@ -129,6 +135,18 @@ export default function UserDashboardPage() {
         >
           <Trophy className="w-4 h-4" />
           Exam Attempts ({examSessions.length})
+        </button>
+
+        <button
+          onClick={() => setActiveTab("tasks")}
+          className={`px-4 py-2.5 text-xs font-semibold flex items-center gap-2 border-b-2 transition-all ${
+            activeTab === "tasks"
+              ? "border-sky-400 text-sky-400 bg-sky-500/10"
+              : "border-transparent text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <CheckCircle2 className="w-4 h-4" />
+          Tasks ({tasks.filter((t) => t.status !== "completed").length})
         </button>
       </div>
 
@@ -289,6 +307,52 @@ export default function UserDashboardPage() {
               ))}
             </div>
           )}
+        </div>
+      )}
+
+      {activeTab === "tasks" && (
+        <div className="space-y-3">
+          {tasks.length === 0 ? (
+            <div className="glass-card p-12 rounded-3xl text-center space-y-3 border border-slate-800">
+              <CheckCircle2 className="w-10 h-10 text-slate-500 mx-auto" />
+              <h3 className="text-sm font-bold text-white">No Assigned Tasks</h3>
+              <p className="text-xs text-slate-400">Instructors may assign recall or study tasks here.</p>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {tasks.map((t) => (
+                <div key={t.id} className="p-4 bg-slate-900/60 rounded-xl border border-slate-800/80 flex items-center justify-between text-xs">
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2">
+                      <span className="font-bold text-slate-200">{t.title}</span>
+                      <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${t.status === "completed" ? "bg-emerald-500/10 text-emerald-400" : "bg-amber-500/10 text-amber-400"}`}>
+                        {t.status || "pending"}
+                      </span>
+                    </div>
+                    <div className="text-[11px] text-slate-400">{t.description}</div>
+                    {t.due_at && <div className="text-[10px] text-slate-500">Due: {new Date(t.due_at).toLocaleDateString()}</div>}
+                  </div>
+                  {t.status !== "completed" && (
+                    <button
+                      onClick={async () => {
+                        await fetch("/api/tasks", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ task_id: t.id, status: "completed" }) });
+                        setTasks((prev) => prev.map((x) => x.id === t.id ? { ...x, status: "completed" } : x));
+                      }}
+                      className="text-emerald-400 hover:text-emerald-300 font-semibold text-xs"
+                    >
+                      Mark Complete
+                    </button>
+                  )}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {recallProgress.length > 0 && (
+        <div className="glass-card p-4 rounded-2xl text-xs text-slate-300">
+          Recall practice sessions recorded: <strong className="text-white">{recallProgress.reduce((a, b) => a + (b.sessions || 0), 0)}</strong>
         </div>
       )}
     </div>

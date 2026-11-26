@@ -11,6 +11,7 @@ import {
   MessageSquare,
   Bookmark,
   Bell,
+  Megaphone,
   ShieldCheck,
   ShieldAlert,
   LayoutDashboard,
@@ -21,6 +22,7 @@ import {
   Star,
   ChevronRight,
   Users,
+  Plane,
 } from "lucide-react";
 import { User } from "@/types";
 
@@ -38,20 +40,21 @@ export function Sidebar({ user }: SidebarProps) {
 
   const finalsNav = [
     { name: "School Final Hub", href: "/school-final", icon: Trophy, accent: "gold" },
-    { name: "Recall Studio", href: "/recall", icon: Brain, accent: "indigo" },
+    { name: "Recall Studio",    href: "/recall",        icon: Brain,  accent: "indigo" },
   ];
 
   const mainNav = [
-    { name: "For You", href: "/for-you", icon: Compass },
-    { name: "Curricula Tracks", href: "/curricula", icon: Award },
-    { name: "Study Materials", href: "/materials", icon: BookOpen },
-    { name: "Examination Hub", href: "/exams", icon: GraduationCap },
-    { name: "Study Groups & Chat", href: "/discussions", icon: Users },
-    { name: "Upload Content", href: "/materials/upload", icon: FileUp },
-    { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
-    { name: "Community Posts", href: "/posts", icon: MessageSquare },
-    { name: "My Library", href: "/dashboard?tab=bookmarks", icon: Bookmark },
-    { name: "Notifications", href: "/notifications", icon: Bell },
+    { name: "For You",              href: "/for-you",                 icon: Compass },
+    { name: "Curricula Tracks",     href: "/curricula",               icon: Award },
+    { name: "Study Materials",      href: "/materials",               icon: BookOpen },
+    { name: "Examination Hub",      href: "/exams",                   icon: GraduationCap },
+    { name: "Study Groups & Chat",  href: "/discussions",             icon: Users },
+    { name: "Upload Content",       href: "/materials/upload",        icon: FileUp },
+    { name: "Dashboard",            href: "/dashboard",               icon: LayoutDashboard },
+    { name: "Community Posts",      href: "/posts",                   icon: MessageSquare },
+    { name: "My Library",           href: "/dashboard?tab=bookmarks", icon: Bookmark },
+    { name: "Notifications",        href: "/notifications",           icon: Bell },
+    { name: "Announcements",        href: "/announcements",           icon: Megaphone },
   ];
 
   const moderationNav = [
@@ -59,7 +62,7 @@ export function Sidebar({ user }: SidebarProps) {
   ];
 
   const adminNav = [
-    { name: "Admin Console", href: "/admin", icon: ShieldAlert },
+    { name: "Admin Console",      href: "/admin",         icon: ShieldAlert },
     { name: "Storage Governance", href: "/admin/storage", icon: Layers },
   ];
 
@@ -88,13 +91,13 @@ export function Sidebar({ user }: SidebarProps) {
         }`}
       >
         <Icon
-          className={`w-4 h-4 shrink-0 ${
-            isActive ? iconActive : "text-slate-500 group-hover:text-slate-300"
+          className={`w-4 h-4 shrink-0 transition-transform group-hover:scale-110 ${
+            isActive ? iconActive : "text-slate-500 group-hover:text-green-400"
           }`}
         />
         <span className="truncate">{item.name}</span>
         {isActive && (
-          <ChevronRight className="w-3 h-3 ml-auto shrink-0 opacity-50" />
+          <ChevronRight className="w-3 h-3 ml-auto shrink-0 opacity-60" />
         )}
       </Link>
     );
@@ -102,18 +105,22 @@ export function Sidebar({ user }: SidebarProps) {
 
   return (
     <aside
-      className="w-[240px] xl:w-[260px] shrink-0 hidden lg:flex flex-col sticky top-[65px] h-[calc(100vh-65px)] border-r border-white/[0.04]"
+      className="w-[240px] xl:w-[260px] shrink-0 hidden lg:flex flex-col sticky top-[65px] h-[calc(100vh-65px)]"
       style={{
         background:
-          "linear-gradient(180deg, rgba(8,14,30,0.98) 0%, rgba(6,10,20,1) 100%)",
+          "linear-gradient(180deg, rgba(6,12,4,0.99) 0%, rgba(4,8,3,1) 100%)",
+        borderRight: "1px solid rgba(34,197,94,0.08)",
       }}
     >
-      <div className="flex-1 overflow-y-auto py-5 px-3 space-y-5">
+      {/* Rasta tri-stripe accent at top */}
+      <div className="rasta-stripe" />
+
+      <div className="flex-1 overflow-y-auto py-4 px-3 space-y-5">
         {/* ✈ School Finals — Top Priority */}
         <div>
           <div className="px-3 mb-2 flex items-center gap-1.5">
-            <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
-            <span className="text-[10px] font-extrabold tracking-widest text-amber-400/80 uppercase">
+            <Star className="w-3 h-3 text-yellow-400 fill-yellow-400" />
+            <span className="text-[10px] font-extrabold tracking-widest text-yellow-400/80 uppercase">
               School Final Prep
             </span>
           </div>
@@ -130,22 +137,22 @@ export function Sidebar({ user }: SidebarProps) {
                   className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-[13px] font-semibold transition-all duration-200 group ${
                     isActive
                       ? isGold
-                        ? "bg-gradient-to-r from-amber-500/20 to-orange-500/10 text-amber-300 border border-amber-500/30"
-                        : "bg-gradient-to-r from-indigo-500/20 to-purple-500/10 text-indigo-300 border border-indigo-500/30"
+                        ? "bg-gradient-to-r from-yellow-500/20 to-amber-500/10 text-yellow-300 border border-yellow-500/35"
+                        : "bg-gradient-to-r from-green-500/20 to-emerald-500/10 text-green-300 border border-green-500/30"
                       : isGold
-                      ? "text-amber-400/70 hover:text-amber-300 hover:bg-amber-500/10 border border-transparent"
-                      : "text-indigo-400/70 hover:text-indigo-300 hover:bg-indigo-500/10 border border-transparent"
+                      ? "text-yellow-400/70 hover:text-yellow-300 hover:bg-yellow-500/10 border border-transparent"
+                      : "text-green-400/70 hover:text-green-300 hover:bg-green-500/10 border border-transparent"
                   }`}
                 >
                   <Icon
                     className={`w-4 h-4 shrink-0 transition-transform group-hover:scale-110 ${
                       isActive
                         ? isGold
-                          ? "text-amber-400"
-                          : "text-indigo-400"
+                          ? "text-yellow-400"
+                          : "text-green-400"
                         : isGold
-                        ? "text-amber-500/60"
-                        : "text-indigo-500/60"
+                        ? "text-yellow-500/60"
+                        : "text-green-500/60"
                     }`}
                   />
                   <span className="truncate">{item.name}</span>
@@ -156,11 +163,17 @@ export function Sidebar({ user }: SidebarProps) {
         </div>
 
         {/* Divider */}
-        <div className="h-px bg-white/[0.04] mx-2" />
+        <div
+          className="h-px mx-2"
+          style={{
+            background:
+              "linear-gradient(90deg, transparent, rgba(34,197,94,0.15), rgba(250,204,21,0.1), transparent)",
+          }}
+        />
 
         {/* Main Navigation */}
         <div>
-          <span className="px-3 text-[10px] font-extrabold tracking-widest text-slate-500 uppercase block mb-2">
+          <span className="px-3 text-[10px] font-extrabold tracking-widest text-green-500/60 uppercase block mb-2">
             Learning Hub
           </span>
           <nav className="space-y-0.5">
@@ -168,9 +181,9 @@ export function Sidebar({ user }: SidebarProps) {
               <NavLink
                 key={item.name}
                 item={item}
-                activeClass="bg-gradient-to-r from-sky-500/15 to-indigo-500/10 text-sky-300 border border-sky-500/25"
-                inactiveClass="text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] border border-transparent"
-                iconActive="text-sky-400"
+                activeClass="bg-gradient-to-r from-green-500/18 to-emerald-500/10 text-green-300 border border-green-500/25"
+                inactiveClass="text-slate-400 hover:text-green-200 hover:bg-green-900/20 border border-transparent"
+                iconActive="text-green-400"
               />
             ))}
           </nav>
@@ -179,8 +192,14 @@ export function Sidebar({ user }: SidebarProps) {
         {/* Management Section */}
         {isManagerOrAdmin && (
           <div>
-            <div className="h-px bg-white/[0.04] mx-2 mb-4" />
-            <span className="px-3 text-[10px] font-extrabold tracking-widest text-emerald-500/70 uppercase block mb-2">
+            <div
+              className="h-px mx-2 mb-4"
+              style={{
+                background:
+                  "linear-gradient(90deg, transparent, rgba(34,197,94,0.12), transparent)",
+              }}
+            />
+            <span className="px-3 text-[10px] font-extrabold tracking-widest text-green-500/60 uppercase block mb-2">
               Management
             </span>
             <nav className="space-y-0.5">
@@ -188,9 +207,9 @@ export function Sidebar({ user }: SidebarProps) {
                 <NavLink
                   key={item.name}
                   item={item}
-                  activeClass="bg-emerald-500/15 text-emerald-300 border border-emerald-500/25"
-                  inactiveClass="text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] border border-transparent"
-                  iconActive="text-emerald-400"
+                  activeClass="bg-green-500/15 text-green-300 border border-green-500/25"
+                  inactiveClass="text-slate-400 hover:text-green-200 hover:bg-green-900/20 border border-transparent"
+                  iconActive="text-green-400"
                 />
               ))}
             </nav>
@@ -200,8 +219,14 @@ export function Sidebar({ user }: SidebarProps) {
         {/* Admin Section */}
         {isAdmin && (
           <div>
-            <div className="h-px bg-white/[0.04] mx-2 mb-4" />
-            <span className="px-3 text-[10px] font-extrabold tracking-widest text-amber-500/70 uppercase block mb-2">
+            <div
+              className="h-px mx-2 mb-4"
+              style={{
+                background:
+                  "linear-gradient(90deg, transparent, rgba(250,204,21,0.12), transparent)",
+              }}
+            />
+            <span className="px-3 text-[10px] font-extrabold tracking-widest text-yellow-500/60 uppercase block mb-2">
               Administration
             </span>
             <nav className="space-y-0.5">
@@ -209,9 +234,9 @@ export function Sidebar({ user }: SidebarProps) {
                 <NavLink
                   key={item.name}
                   item={item}
-                  activeClass="bg-amber-500/15 text-amber-300 border border-amber-500/25"
-                  inactiveClass="text-slate-400 hover:text-slate-200 hover:bg-white/[0.04] border border-transparent"
-                  iconActive="text-amber-400"
+                  activeClass="bg-yellow-500/15 text-yellow-300 border border-yellow-500/25"
+                  inactiveClass="text-slate-400 hover:text-yellow-200 hover:bg-yellow-900/20 border border-transparent"
+                  iconActive="text-yellow-400"
                 />
               ))}
             </nav>
@@ -220,12 +245,15 @@ export function Sidebar({ user }: SidebarProps) {
       </div>
 
       {/* Aircraft Badge Footer */}
-      <div className="p-3 border-t border-white/[0.04]">
-        <div className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]">
-          <div className="text-[10px] text-slate-500 uppercase tracking-wider font-semibold">
-            Aircraft Focus
+      <div className="p-3" style={{ borderTop: "1px solid rgba(34,197,94,0.08)" }}>
+        <div className="p-3 rounded-xl" style={{ background: "rgba(34,197,94,0.04)", border: "1px solid rgba(34,197,94,0.10)" }}>
+          <div className="flex items-center gap-1.5 mb-1">
+            <Plane className="w-3 h-3 text-green-400 -rotate-45" />
+            <div className="text-[10px] text-green-500/70 uppercase tracking-wider font-bold">
+              Aircraft Focus
+            </div>
           </div>
-          <div className="text-xs font-bold text-sky-400 mt-0.5">
+          <div className="text-xs font-bold text-yellow-400 mt-0.5">
             {user.aircraft_studied && user.aircraft_studied.length > 0
               ? user.aircraft_studied.join(", ")
               : "Q400 / A320"}

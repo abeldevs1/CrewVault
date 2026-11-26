@@ -33,14 +33,14 @@ import { CABIN_CREW_SUBJECTS } from "@/lib/subjects";
 export default function ExamsPage() {
   const router = useRouter();
 
-  // Active Tab: "interactive" (Official & Practice tests) vs "past_papers" (Uploaded Previous Exams)
+  // Active Tab: "interactive" (Official & Practice tests) vs "past_papers" (Uploaded Practice Exams)
   const [activeTab, setActiveTab] = useState<"interactive" | "past_papers">("interactive");
 
   // State for interactive exams
   const [exams, setExams] = useState<Exam[]>([]);
   const [loadingExams, setLoadingExams] = useState(true);
 
-  // State for past exam papers (materials with type 'Previous Exam')
+  // State for past exam papers (materials with type 'Practice Exam')
   const [pastPapers, setPastPapers] = useState<Material[]>([]);
   const [loadingPapers, setLoadingPapers] = useState(true);
 
@@ -136,7 +136,7 @@ export default function ExamsPage() {
     setLoadingPapers(true);
     try {
       const params = new URLSearchParams();
-      params.append("material_type", "Previous Exam");
+      params.append("material_type", "Practice Exam");
       if (selectedAircraft) params.append("aircraft", selectedAircraft);
       if (selectedSubject) params.append("subject", selectedSubject);
 
@@ -399,7 +399,7 @@ export default function ExamsPage() {
           }`}
         >
           <FileQuestion className="w-4 h-4" />
-          Previous Exam Papers & Uploads ({pastPapers.length})
+          Practice Exam Papers & Uploads ({pastPapers.length})
         </button>
       </div>
 
@@ -535,7 +535,7 @@ export default function ExamsPage() {
         </>
       )}
 
-      {/* TAB 2: Uploaded Previous Exam Papers */}
+      {/* TAB 2: Uploaded Practice Exam Papers */}
       {activeTab === "past_papers" && (
         <>
           {loadingPapers ? (
@@ -545,7 +545,7 @@ export default function ExamsPage() {
           ) : pastPapers.length === 0 ? (
             <div className="glass-card p-12 rounded-3xl text-center text-xs text-slate-400 space-y-4">
               <FileQuestion className="w-10 h-10 text-amber-500/70 mx-auto" />
-              <h3 className="text-sm font-bold text-white">No Previous Exam Papers Uploaded</h3>
+              <h3 className="text-sm font-bold text-white">No Practice Exam Papers Uploaded</h3>
               <p>Be the first to upload a recurrent check paper, past exam paper, or assessment questions!</p>
               <Link
                 href="/exams/upload"

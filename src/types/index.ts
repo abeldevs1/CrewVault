@@ -9,13 +9,16 @@ export interface User {
   aircraft_studied?: string[] | null;
   subjects_studied?: string[] | null;
   avatar_url?: string | null;
+  employee_id?: string | null;
+  trainee_id?: string | null;
+  department?: string | null;
   is_suspended: boolean;
   created_at: string;
   updated_at: string;
 }
 
 export type MaterialType =
-  | 'Previous Exam'
+  | 'Practice Exam'
   | 'Study Notes'
   | 'Question Bank'
   | 'PowerPoint'
@@ -23,6 +26,7 @@ export type MaterialType =
   | 'Procedure'
   | 'Study Guide'
   | 'Flashcards'
+  | 'Video'
   | 'Other';
 
 export type MaterialStatus = 'pending' | 'approved' | 'rejected';

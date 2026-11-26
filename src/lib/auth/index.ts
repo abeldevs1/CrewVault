@@ -120,8 +120,8 @@ export async function getCurrentUser(): Promise<User | null> {
     const sessionRow = await db
       .prepare(
         `SELECT s.expires_at, u.id, u.email, u.full_name, u.role, u.airline, 
-                u.aircraft_studied, u.subjects_studied, u.avatar_url, u.is_suspended, 
-                u.created_at, u.updated_at
+                u.aircraft_studied, u.subjects_studied, u.avatar_url, u.employee_id, u.trainee_id, u.department,
+                u.is_suspended, u.created_at, u.updated_at
          FROM sessions s
          JOIN users u ON s.user_id = u.id
          WHERE s.token = ?`
@@ -149,6 +149,9 @@ export async function getCurrentUser(): Promise<User | null> {
       aircraft_studied: sessionRow.aircraft_studied ? JSON.parse(sessionRow.aircraft_studied) : [],
       subjects_studied: sessionRow.subjects_studied ? JSON.parse(sessionRow.subjects_studied) : [],
       avatar_url: sessionRow.avatar_url,
+      employee_id: sessionRow.employee_id,
+      trainee_id: sessionRow.trainee_id,
+      department: sessionRow.department,
       is_suspended: Boolean(sessionRow.is_suspended),
       created_at: sessionRow.created_at,
       updated_at: sessionRow.updated_at,

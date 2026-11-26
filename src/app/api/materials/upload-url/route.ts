@@ -12,6 +12,11 @@ const ALLOWED_MIME_TYPES = [
   "image/png",
   "image/jpeg",
   "text/csv",
+  "video/mp4",
+  "video/webm",
+  "video/ogg",
+  "video/quicktime",
+  "video/x-msvideo",
 ];
 
 export async function POST(request: Request) {
@@ -24,9 +29,9 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Missing filename, mime_type, or size_bytes" }, { status: 400 });
     }
 
-    if (!ALLOWED_MIME_TYPES.includes(mime_type) && !filename.match(/\.(pdf|docx|pptx|txt|md|png|jpg|jpeg|csv)$/i)) {
+    if (!ALLOWED_MIME_TYPES.includes(mime_type) && !filename.match(/\.(pdf|docx|pptx|txt|md|png|jpg|jpeg|csv|mp4|webm|ogg|mov|avi)$/i)) {
       return NextResponse.json(
-        { error: "Unsupported file type. Allowed formats: PDF, DOCX, PPTX, TXT, MD, Images, CSV." },
+        { error: "Unsupported file type. Allowed formats: PDF, DOCX, PPTX, TXT, MD, Images, CSV, Video (MP4/WebM/MOV)." },
         { status: 400 }
       );
     }

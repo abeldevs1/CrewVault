@@ -22,6 +22,35 @@ export async function POST(
       return NextResponse.json({ error: "Exam definition not found" }, { status: 404 });
     }
 
+    // Attempt management (security: prevent unlimited retakes)
+    const maxAttempts = Number(exam.max_attempts || 0);
+    if (maxAttempts > 0) {
+      const usedRow = await db
+        .prepare("SELECT COUNT(*) as c FROM exam_sessions WHERE exam_id = ? AND user_id = ? AND status = 'completed'")
+        .bind(id, user.id)
+        .first<any>();
+      const used = Number(usedRow?.c || 0);
+
+      // Override extra attempts
+      let extra = 0;
+      try {
+        const ov = await db
+          .prepare("SELECT extra_attempts FROM exam_attempt_overrides WHERE exam_id = ? AND user_id = ?")
+          .bind(id, user.id)
+          .first<any>();
+        extra = Number(ov?.extra_attempts || 0);
+      } catch (e) {
+        extra = 0;
+      }
+
+      if (used >= maxAttempts + extra) {
+        return NextResponse.json(
+          { error: `Maximum attempts (${maxAttempts + extra}) reached for this exam. Contact your instructor for additional attempts.` },
+          { status: 403 }
+        );
+      }
+    }
+
     // 2. Query Approved Questions matching Exam criteria
     let query = `
       SELECT id, question_text, options_json, correct_answer, explanation, difficulty, topic, source_material_id, source_page 

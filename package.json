@@ -1,5 +1,5 @@
 {
-  "name": "crew-vault",
+  "name": "et-au-learning-hub",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "db:migrate:local": "XDG_CONFIG_HOME=$(pwd)/.config WRANGLER_LOG_PATH=$(pwd)/.wrangler/logs npx wrangler d1 execute crew-vault-db --local --file=migrations/0001_initial_schema.sql -y && XDG_CONFIG_HOME=$(pwd)/.config WRANGLER_LOG_PATH=$(pwd)/.wrangler/logs npx wrangler d1 execute crew-vault-db --local --file=migrations/0002_fts5_triggers.sql -y && XDG_CONFIG_HOME=$(pwd)/.config WRANGLER_LOG_PATH=$(pwd)/.wrangler/logs npx wrangler d1 execute crew-vault-db --local --file=migrations/0003_crewvault_2_upgrade.sql -y && XDG_CONFIG_HOME=$(pwd)/.config WRANGLER_LOG_PATH=$(pwd)/.wrangler/logs npx wrangler d1 execute crew-vault-db --local --file=migrations/0004_curricula_and_settings.sql -y && XDG_CONFIG_HOME=$(pwd)/.config WRANGLER_LOG_PATH=$(pwd)/.wrangler/logs npx wrangler d1 execute crew-vault-db --local --file=migrations/0006_school_final_category.sql -y && XDG_CONFIG_HOME=$(pwd)/.config WRANGLER_LOG_PATH=$(pwd)/.wrangler/logs npx wrangler d1 execute crew-vault-db --local --file=migrations/0007_exam_deletion_and_publishing.sql -y && XDG_CONFIG_HOME=$(pwd)/.config WRANGLER_LOG_PATH=$(pwd)/.wrangler/logs npx wrangler d1 execute crew-vault-db --local --file=migrations/0008_group_discussions.sql -y && XDG_CONFIG_HOME=$(pwd)/.config WRANGLER_LOG_PATH=$(pwd)/.wrangler/logs npx wrangler d1 execute crew-vault-db --local --file=migrations/0009_d1_storage_fallback.sql -y",
+    "db:migrate:local": "XDG_CONFIG_HOME=$(pwd)/.config WRANGLER_LOG_PATH=$(pwd)/.wrangler/logs npx wrangler d1 execute crew-vault-db --local --file=migrations/0001_initial_schema.sql -y && XDG_CONFIG_HOME=$(pwd)/.config WRANGLER_LOG_PATH=$(pwd)/.wrangler/logs npx wrangler d1 execute crew-vault-db --local --file=migrations/0002_fts5_triggers.sql -y && XDG_CONFIG_HOME=$(pwd)/.config WRANGLER_LOG_PATH=$(pwd)/.wrangler/logs npx wrangler d1 execute crew-vault-db --local --file=migrations/0003_crewvault_2_upgrade.sql -y && XDG_CONFIG_HOME=$(pwd)/.config WRANGLER_LOG_PATH=$(pwd)/.wrangler/logs npx wrangler d1 execute crew-vault-db --local --file=migrations/0004_curricula_and_settings.sql -y && XDG_CONFIG_HOME=$(pwd)/.config WRANGLER_LOG_PATH=$(pwd)/.wrangler/logs npx wrangler d1 execute crew-vault-db --local --file=migrations/0006_school_final_category.sql -y && XDG_CONFIG_HOME=$(pwd)/.config WRANGLER_LOG_PATH=$(pwd)/.wrangler/logs npx wrangler d1 execute crew-vault-db --local --file=migrations/0007_exam_deletion_and_publishing.sql -y && XDG_CONFIG_HOME=$(pwd)/.config WRANGLER_LOG_PATH=$(pwd)/.wrangler/logs npx wrangler d1 execute crew-vault-db --local --file=migrations/0008_group_discussions.sql -y && XDG_CONFIG_HOME=$(pwd)/.config WRANGLER_LOG_PATH=$(pwd)/.wrangler/logs npx wrangler d1 execute crew-vault-db --local --file=migrations/0009_d1_storage_fallback.sql -y && XDG_CONFIG_HOME=$(pwd)/.config WRANGLER_LOG_PATH=$(pwd)/.wrangler/logs npx wrangler d1 execute crew-vault-db --local --file=migrations/0010_attempts_and_security.sql -y && XDG_CONFIG_HOME=$(pwd)/.config WRANGLER_LOG_PATH=$(pwd)/.wrangler/logs npx wrangler d1 execute crew-vault-db --local --file=migrations/0011_employee_trainee_ids.sql -y && XDG_CONFIG_HOME=$(pwd)/.config WRANGLER_LOG_PATH=$(pwd)/.wrangler/logs npx wrangler d1 execute crew-vault-db --local --file=migrations/0012_recall_and_tasks.sql -y && XDG_CONFIG_HOME=$(pwd)/.config WRANGLER_LOG_PATH=$(pwd)/.wrangler/logs npx wrangler d1 execute crew-vault-db --local --file=migrations/0013_invite_links.sql -y",
     "db:seed:local": "XDG_CONFIG_HOME=$(pwd)/.config WRANGLER_LOG_PATH=$(pwd)/.wrangler/logs tsx scripts/seed-local.ts",
     "test": "XDG_CONFIG_HOME=$(pwd)/.config WRANGLER_LOG_PATH=$(pwd)/.wrangler/logs tsx tests/run_all_tests.ts"
   },
@@ -17,7 +17,7 @@
     "clsx": "^2.1.1",
     "lucide-react": "^1.53.0",
     "mammoth": "^1.13.0",
-    "next": "16.4.0",
+    "next": "^16.4.6",
     "pdf-parse": "^2.4.5",
     "react": "19.3.0",
     "react-dom": "19.3.0",

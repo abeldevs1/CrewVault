@@ -81,7 +81,7 @@ export const CABIN_CREW_SUBJECTS: SubjectCategory[] = [
 ];
 
 export const MATERIAL_TYPES = [
-  "Previous Exam",
+  "Practice Exam",
   "Question Bank",
   "Study Notes",
   "PowerPoint",
@@ -113,7 +113,7 @@ export function autoDetectMaterialMetadata(filename: string, content: string = "
 
   // 1. Detect Material Type
   if (/(exam|quiz|recurrent|mock|past paper|assessment|test paper|checkride)/i.test(combined)) {
-    suggestedType = "Previous Exam";
+    suggestedType = "Practice Exam";
     reasons.push("Found exam/test terms");
   } else if (/(question bank|mcq|q&a|multiple choice|questions)/i.test(combined)) {
     suggestedType = "Question Bank";
